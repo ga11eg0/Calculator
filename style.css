@@ -22,6 +22,7 @@ body{
     background-color: rgba(242, 193, 134, 0.3);
     
     padding: 10px;
+    border: 2px solid rgba(236, 169, 87, 0.8);
 }
 #screen {
     width: 290px;
