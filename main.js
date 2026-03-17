@@ -15,10 +15,31 @@ const equal = document.getElementById("rst")
 //----------------------------------------------------------
 
 //--- functions --------------------------------------------
+// check if an operator [x,/,-,+] can be added, returns a boolean value 
+function isValid(newValue){
+
+    let except = ["/","x","+","-"]
+    let nonValid = ["AC","C","="]    
+    let last_val = screen.value[screen.value.length-1]
+    // check if last val is operator and if new val is operator
+    if (except.includes(last_val) && except.includes(newValue)){
+        //console.log(newValue ," is Not valid 1 ", "last val", last_val)
+        return false;
+    } else if (nonValid.includes(newValue)) {
+        //console.log(newValue ," is not valid 2" , "last val", last_val)
+        return false;
+    } else {
+        //console.log(newValue ," is valid 3 " , "last val", last_val)
+        return true;
+    }
+    
+}
+
+
 // insert into screen
 function insert_data(text){
-    let ecept = ["AC","C","="]
-    if(!ecept.includes(text)){
+    
+    if(isValid(text)){
         screen.value += text;
     }
     
@@ -34,6 +55,8 @@ function delt(){
     const edited = screen.value.slice(0,-1);
     screen.value = edited;
 }
+
+
 
 function add(a,b){
     return a+b;
@@ -207,6 +230,9 @@ btns.forEach( (item) => {
 
 screen.addEventListener("keypress",function(e){
     
+    if(!isValid(e.key)){
+        e.preventDefault()
+    }
     if(e.keyCode < 43 || e.keyCode === 44 || e.keyCode > 57){
         e.preventDefault()
     }
